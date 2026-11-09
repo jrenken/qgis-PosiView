@@ -13,12 +13,13 @@ from qgis.PyQt.QtWidgets import QDialog, QStatusBar
 from qgis.gui import QgsMapToolEmitPoint
 from qgis.core import QgsPointXY, QgsDistanceArea, QgsProject
 from PosiView.lasso_marker import LassoMarker, LASSO_RADII
+from PosiView.gui.ui_following_dialog_base import Ui_FollowingDialogBase
 
-FORM_CLASS, _ = uic.loadUiType(os.path.join(
-    os.path.split(os.path.dirname(__file__))[0], 'ui', 'following_dialog_base.ui'))
+# FORM_CLASS, _ = uic.loadUiType(os.path.join(
+#     os.path.split(os.path.dirname(__file__))[0], 'ui', 'following_dialog_base.ui'))
 
 
-class FollowingDialog(QDialog, FORM_CLASS):
+class FollowingDialog(QDialog, Ui_FollowingDialogBase):
     '''
     classdocs
     '''

@@ -37,12 +37,13 @@ from qgis.PyQt.QtWidgets import (
     QSlider,
     QVBoxLayout,
     QMessageBox)
+from PosiView.gui.ui_tracking_dock_base import Ui_TrackingDockBase
 
-FORM_CLASS, _ = uic.loadUiType(os.path.join(
-    os.path.split(os.path.dirname(__file__))[0], 'ui', 'tracking_dock_base.ui'))
+# FORM_CLASS, _ = uic.loadUiType(os.path.join(
+#     os.path.split(os.path.dirname(__file__))[0], 'ui', 'tracking_dock_base.ui'))
 
 
-class TrackingDock(QDockWidget, FORM_CLASS):
+class TrackingDock(QDockWidget, Ui_TrackingDockBase):
     '''
     Dock widget that displays position and status of the object and vehicles
     '''

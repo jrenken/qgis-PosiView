@@ -5,7 +5,7 @@
 #							 -------------------
 #		begin				: 2015-06-01
 #		git sha				: $Format:%H$
-#		copyright			: (C) 2015 by Jens Renken/Marum/University of Bremen
+#		copyright			: (C) 2015-2026 by Jens Renken/Marum/University of Bremen
 #		email				: renken@marum.de
 # ***************************************************************************/
 #
@@ -32,7 +32,6 @@ LOCALES = de
 # you have trouble compiling the translations, you may have to specify the full path to
 # lrelease
 LRELEASE = lrelease
-#LRELEASE = lrelease-qt4
 
 # translation
 SOURCES = \
@@ -85,14 +84,22 @@ PY_FILES = \
 	dataprovider/dataparser/parser.py
 
 
-UI_FILES = ui/guidance_dock_base.ui \
-		ui/tracking_dock_base.ui \
-		ui/compass_dock_base.ui \
-		ui/dataprovider_dump_base.ui \
-		ui/following_dialog_base.ui \
-		ui/lasso_dock_base.ui
+UI_FILES =  
+#		ui/guidance_dock_base.ui \
+#		ui/tracking_dock_base.ui \
+#		ui/compass_dock_base.ui \
+#		ui/dataprovider_dump_base.ui \
+#		ui/following_dialog_base.ui \
+#		ui/lasso_dock_base.ui
 
-COMPILED_UI_FILES = gui/ui_posiview_properties_base.py
+COMPILED_UI_FILES = gui/ui_posiview_properties_base.py \
+		gui/ui_guidance_dock_base.py \
+		gui/ui_tracking_dock_base.py \
+		gui/ui_compass_dock_base.py \
+		gui/ui_dataprovider_dump_base.py \
+		gui/ui_following_dialog_base.py \
+		gui/ui_lasso_dock_base.py
+		
 
 EXTRAS = resources/icon.png metadata.txt LICENSE
 
@@ -124,7 +131,8 @@ compile: $(COMPILED_RESOURCE_FILES) $(COMPILED_UI_FILES)
 	$(LRELEASE) $<
 
 gui/ui_%.py : ui/%.ui
-	python3 -m qgis.PyQt.uic.pyuic -o $@ $<
+	python3 -m qgis.PyQt.uic.pyuic $< | sed '/^#/!s/PyQt[56]/qgis.PyQt/' > $@
+#	python3 -m qgis.PyQt.uic.pyuic -o $@ $<
 
 test: compile transcompile
 	@echo
@@ -154,7 +162,7 @@ deploy: compile doc transcompile
 	# \$HOME/$(QGISDIR)/python/plugins
 	mkdir -p $(HOME)/$(QGISDIR)/python/plugins/$(PLUGINNAME)
 	cp -vf --parents $(PY_FILES) $(HOME)/$(QGISDIR)/python/plugins/$(PLUGINNAME)
-	cp -vf --parents $(UI_FILES) $(HOME)/$(QGISDIR)/python/plugins/$(PLUGINNAME)
+	# cp -vf --parents $(UI_FILES) $(HOME)/$(QGISDIR)/python/plugins/$(PLUGINNAME)
 	cp -vf $(COMPILED_RESOURCE_FILES) $(HOME)/$(QGISDIR)/python/plugins/$(PLUGINNAME)
 	cp -vf --parents $(COMPILED_UI_FILES) $(HOME)/$(QGISDIR)/python/plugins/$(PLUGINNAME)
 	cp -vf $(EXTRAS) $(HOME)/$(QGISDIR)/python/plugins/$(PLUGINNAME)
