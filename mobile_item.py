@@ -140,7 +140,7 @@ class MobileItem(QObject):
         :type provider: DataProvider
         '''
         try:
-            provider.newDataReceived.disconnect(self.processData)
+            provider.newDataReceived.disconnect(self.processNewData)
             self.messageFilter.pop(provider.name, None)
         except KeyError:
             pass
@@ -220,7 +220,7 @@ class MobileItem(QObject):
                     point = self.crsXform.transform(data['easting'], data['northing'], Qgis.TransformDirection.Reverse)
                     data['lat'] = point.y()
                     data['lon'] = point.x()
-                    if data['headtype'] == 'G' and 'heading' in data:
+                    if data.get('headtype') == 'G' and 'heading' in data:
                         try:
                             bearing = QgsBearingUtils.bearingTrueNorth(self.crsXform.destinationCrs(), QgsProject.instance().transformContext(),
                                                                        QgsPointXY(data['easting'], data['northing']))

@@ -4,14 +4,9 @@ Created on Apr 30, 2026
 @author: jrenken
 '''
 
-import os
-from qgis.PyQt import uic
 from qgis.PyQt.QtCore import pyqtSignal, pyqtSlot
 from qgis.PyQt.QtWidgets import QDockWidget
-from PosiView.gui.ui_lasso_dock_base import Ui_LassoDockBase
-
-# FORM_CLASS, _ = uic.loadUiType(os.path.join(
-#     os.path.split(os.path.dirname(__file__))[0], 'ui', 'lasso_dock_base.ui'))
+from .ui_lasso_dock_base import Ui_LassoDockBase
 
 
 class LassoDock(QDockWidget, Ui_LassoDockBase):

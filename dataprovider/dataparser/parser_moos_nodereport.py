@@ -5,7 +5,6 @@ Created on 30.06.2023
 '''
 
 import re
-from datetime import datetime, timezone
 from .parser import Parser
 
 # import QgsMessageLog to log error messages

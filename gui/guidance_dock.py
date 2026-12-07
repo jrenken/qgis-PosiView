@@ -4,19 +4,14 @@ Created on 30.01.2015
 @author: jrenken
 '''
 
-import os
 from math import pi
 from datetime import datetime, timezone
-from qgis.PyQt import uic
 from qgis.PyQt.QtCore import pyqtSlot, QSettings
 from qgis.core import QgsPointXY, QgsDistanceArea, QgsProject, QgsCoordinateReferenceSystem
 from qgis.core import QgsCoordinateFormatter as cf, QgsMapLayer, QgsWkbTypes
 from qgis.PyQt.QtWidgets import QDockWidget
-from PosiView.gui.compass import CompassWidget
-from PosiView.gui.ui_guidance_dock_base import Ui_GuidanceDockBase
-
-# FORM_CLASS, _ = uic.loadUiType(os.path.join(
-#     os.path.split(os.path.dirname(__file__))[0], 'ui', 'guidance_dock_base.ui'))
+from .compass import CompassWidget
+from .ui_guidance_dock_base import Ui_GuidanceDockBase
 
 
 class GuidanceDock(QDockWidget, Ui_GuidanceDockBase):

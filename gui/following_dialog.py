@@ -4,19 +4,14 @@ Created on Apr 5, 2024
 @author: jrenken
 '''
 
-import os
 import math
-from qgis.PyQt import uic
 from qgis.PyQt.QtGui import QColor, QColorConstants
 from qgis.PyQt.QtCore import pyqtSlot, QSettings, Qt
 from qgis.PyQt.QtWidgets import QDialog, QStatusBar
 from qgis.gui import QgsMapToolEmitPoint
 from qgis.core import QgsPointXY, QgsDistanceArea, QgsProject
-from PosiView.lasso_marker import LassoMarker, LASSO_RADII
-from PosiView.gui.ui_following_dialog_base import Ui_FollowingDialogBase
-
-# FORM_CLASS, _ = uic.loadUiType(os.path.join(
-#     os.path.split(os.path.dirname(__file__))[0], 'ui', 'following_dialog_base.ui'))
+from ..lasso_marker import LassoMarker, LASSO_RADII
+from .ui_following_dialog_base import Ui_FollowingDialogBase
 
 
 class FollowingDialog(QDialog, Ui_FollowingDialogBase):

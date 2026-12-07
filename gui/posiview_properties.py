@@ -11,11 +11,11 @@ from qgis.PyQt.QtCore import Qt, pyqtSlot, QModelIndex, pyqtSignal, QUrl, QStrin
 from qgis.PyQt.QtGui import QStandardItem, QColor, QStandardItemModel, QDesktopServices
 from qgis.PyQt.QtWidgets import QFileDialog, QAbstractButton, QDialogButtonBox, QMenu
 from qgis.gui import QgsOptionsDialogBase
-from PosiView.dataprovider.dataparser import PARSERS
-from PosiView.dataprovider.datadevice import DEVICE_TYPES, NETWORK_TYPES
-from PosiView.gui.ui_posiview_properties_base import Ui_PosiviewPropertiesBase
-from PosiView.mobile_item import FILTER_FLAGS
-from PosiView.lasso_marker import LASSO_RADII
+from ..dataprovider.dataparser import PARSERS
+from ..dataprovider.datadevice import DEVICE_TYPES, NETWORK_TYPES
+from .ui_posiview_properties_base import Ui_PosiviewPropertiesBase
+from ..mobile_item import FILTER_FLAGS
+from ..lasso_marker import LASSO_RADII
 
 
 class PosiviewProperties(QgsOptionsDialogBase, Ui_PosiviewPropertiesBase):

@@ -12,19 +12,22 @@
 name=PosiView
 about=Track multiple objects and vehicles and display them as shapes and points on the canvas
 description=PosiView tracks multiple mobile objects and vehicles and displays their position on the canvas
-qgisMinimumVersion=3.4
+qgisMinimumVersion=3.16
 qgisMaximumVersion=4.99
 author=Jens Renken (Marum, University of Bremen)
 email=renken@marum.de
 
-version=2.0.1
+version=2.1.0rc1
 
 # End of mandatory metadata
 
 # Recommended items:
 
 # Uncomment the following line and add your changelog:
-changelog=2.0.1 (2026-10-30)
+changelog=2.1.0rc1 (2026-12-??)
+    - merge version for QGIS3 and QGIS4
+    - bugfixes and cleanup
+  2.0.1 (2026-10-30)
     - fix errors in the lasso tool
     - ensure TCP reconnection
     - bug fixes

@@ -452,7 +452,7 @@ class PosiView():
                                                 level=Qgis.MessageLevel.Info, duration=20)
         else:
             self.iface.messageBar().pushMessage(self.tr(u'PosiView Recorder'),
-                                                self.tr(u'Start recording failed: ') + fileName,
+                                                self.tr(u'Recording failed: ') + fileName,
                                                 level=Qgis.MessageLevel.Critical, duration=20)
             self.actions['recordAction'].setChecked(False)
 
@@ -490,4 +490,5 @@ class PosiView():
                 self.lassoDock.show()
         else:
             self.actions['followAction'].setVisible(False)
+            self.lassoDock.triggered.disconnect()
             self.lassoDock.hide()

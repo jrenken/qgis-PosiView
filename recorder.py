@@ -45,23 +45,25 @@ class Recorder(QObject):
         else:
             self.filePrefix = ''
 
-    def openFile(self):
+    def openFile(self) -> bool:
         dt = datetime.now(tz=timezone.utc)
         s = self.filePrefix + dt.strftime('%Y%m%d-%H%M%S') + '.csv'
         self.fileName = os.path.join(self.path, s)
         try:
-            self.file = open(self.fileName, 'w', encoding='utf-8')
+            self.file = open(self.fileName, 'w', encoding='utf-8', buffering=8192)
             self.file.write(self.fileHeader())
             self.lineCount = 0
             self.recordingStarted.emit(self.fileName, True)
+            return True
         except (IOError, FileNotFoundError):
             self.file = None
             self.recordingStarted.emit(self.fileName, False)
+            return False
 
     @pyqtSlot()
     def startRecording(self):
-        self.openFile()
-        self.timer.start(self.interval)
+        if self.openFile():
+            self.timer.start(self.interval)
 
     @pyqtSlot()
     def stopRecording(self):
@@ -87,7 +89,8 @@ class Recorder(QObject):
                 self.file.close()
                 self.openFile()
         except (IOError, ValueError):
-            pass
+            self.recordingStarted.emit(self.fileName, False)
+            self.stopRecording()
 
     def fileHeader(self):
         header = 'Date\tTime'

@@ -36,5 +36,5 @@ def classFactory(iface):  # pylint: disable=invalid-name
     :param iface: A QGIS interface instance.
     :type iface: QgsInterface
     """
-    from PosiView.posi_view import PosiView
+    from .posi_view import PosiView
     return PosiView(iface)

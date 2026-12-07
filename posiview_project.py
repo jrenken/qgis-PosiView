@@ -5,7 +5,7 @@ Created on 05.06.2015
 @author: jrenken
 '''
 
-from os import environ
+import os
 from ast import literal_eval
 from qgis.PyQt.QtCore import QSettings, QCoreApplication
 from qgis.PyQt.QtGui import QColorConstants
@@ -34,7 +34,7 @@ class PosiViewProject():
         self.dataProviders = {}
         self.mobileItems = {}
         self.missionInfo = {'cruise': 'CruiseXX', 'dive': 'DiveX', 'station': '#xxx'}
-        self.recorderPath = environ['HOME']
+        self.recorderPath = os.path.expanduser('~')
         self.autoRecord = False
         self.prefixMission = False
         self.notifyDuration = 0
@@ -100,7 +100,7 @@ class PosiViewProject():
 
     def load(self, properties):
         self.missionInfo = properties.get('Mission', {'cruise': 'CruiseXX', 'dive': 'DiveX', 'station': '#xxx'})
-        self.recorderPath = properties.get('RecorderPath', environ['HOME'])
+        self.recorderPath = properties.get('RecorderPath', os.path.expanduser('~'))
         self.autoRecord = bool(properties.get('AutoRecord', False))
         self.prefixMission = bool(properties.get('PrefixMission', False))
         self.notifyDuration = int(properties.get('NotifyDuration', 0))
@@ -187,7 +187,7 @@ class PosiViewProject():
         properties['Mission']['cruise'] = s.value('Mission/Cruise', 'CruiseXX')
         properties['Mission']['dive'] = s.value('Mission/Dive', 'DiveX')
         properties['Mission']['station'] = s.value('Mission/Station', '#xxx')
-        properties['RecorderPath'] = s.value('Recorder/Path', environ['HOME'])
+        properties['RecorderPath'] = s.value('Recorder/Path', os.path.expanduser('~'))
         properties['AutoRecord'] = s.value('Recorder/AutoRecord', False, type=bool)
         properties['PrefixMission'] = s.value('Recorder/PrefixMission', False, type=bool)
         properties['NotifyDuration'] = s.value('Misc/NotifyDuration', 0, type=int)

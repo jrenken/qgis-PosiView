@@ -85,12 +85,6 @@ PY_FILES = \
 
 
 UI_FILES =  
-#		ui/guidance_dock_base.ui \
-#		ui/tracking_dock_base.ui \
-#		ui/compass_dock_base.ui \
-#		ui/dataprovider_dump_base.ui \
-#		ui/following_dialog_base.ui \
-#		ui/lasso_dock_base.ui
 
 COMPILED_UI_FILES = gui/ui_posiview_properties_base.py \
 		gui/ui_guidance_dock_base.py \
@@ -132,7 +126,6 @@ compile: $(COMPILED_RESOURCE_FILES) $(COMPILED_UI_FILES)
 
 gui/ui_%.py : ui/%.ui
 	python3 -m qgis.PyQt.uic.pyuic $< | sed '/^#/!s/PyQt[56]/qgis.PyQt/' > $@
-#	python3 -m qgis.PyQt.uic.pyuic -o $@ $<
 
 test: compile transcompile
 	@echo

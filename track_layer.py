@@ -4,7 +4,7 @@ Created on Apr 20, 2026
 @author: jrenken
 '''
 
-from qgis.PyQt.QtCore import QObject, pyqtSlot, QDateTime, Qt, QVariant, QTimeZone
+from qgis.PyQt.QtCore import QObject, pyqtSlot, QDateTime, Qt, QVariant
 from qgis.core import QgsVectorLayer, QgsVectorDataProvider, QgsProject, Qgis, QgsPointXY, QgsGeometry
 from qgis.core import QgsFeature, QgsField
 

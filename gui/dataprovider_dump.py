@@ -4,14 +4,9 @@ Created on 08.07.2015
 @author: jrenken
 '''
 
-import os
-from qgis.PyQt import uic
 from qgis.PyQt.QtWidgets import QDialog
 from qgis.PyQt.QtCore import pyqtSlot, Qt
-from PosiView.gui.ui_dataprovider_dump_base import Ui_DataproviderDumpBase
-
-# FORM_CLASS, BASE_CLASS = uic.loadUiType(os.path.join(
-#     os.path.split(os.path.dirname(__file__))[0], 'ui', 'dataprovider_dump_base.ui'))
+from .ui_dataprovider_dump_base import Ui_DataproviderDumpBase
 
 
 class DataProviderDump(QDialog, Ui_DataproviderDumpBase):

@@ -4,11 +4,9 @@ Created on 29.01.2015
 @author: jrenken
 '''
 
-import os
 import math
 from time import gmtime, strftime
 
-from qgis.PyQt import uic
 from qgis.PyQt.QtCore import (
     Qt,
     QSettings,
@@ -37,10 +35,7 @@ from qgis.PyQt.QtWidgets import (
     QSlider,
     QVBoxLayout,
     QMessageBox)
-from PosiView.gui.ui_tracking_dock_base import Ui_TrackingDockBase
-
-# FORM_CLASS, _ = uic.loadUiType(os.path.join(
-#     os.path.split(os.path.dirname(__file__))[0], 'ui', 'tracking_dock_base.ui'))
+from .ui_tracking_dock_base import Ui_TrackingDockBase
 
 
 class TrackingDock(QDockWidget, Ui_TrackingDockBase):
