@@ -8,13 +8,14 @@ import os
 from qgis.PyQt import uic
 from qgis.PyQt.QtCore import pyqtSlot, QSettings
 from qgis.PyQt.QtWidgets import QDockWidget
-from .compass import CompassWidget
+from PosiView.gui.compass import CompassWidget
+from PosiView.gui.ui_compass_dock_base import Ui_CompassDockBase
 
-FORM_CLASS, _ = uic.loadUiType(os.path.join(
-    os.path.split(os.path.dirname(__file__))[0], 'ui', 'compass_dock_base.ui'))
+# FORM_CLASS, _ = uic.loadUiType(os.path.join(
+#     os.path.split(os.path.dirname(__file__))[0], 'ui', 'compass_dock_base.ui'))
 
 
-class CompassDock(QDockWidget, FORM_CLASS):
+class CompassDock(QDockWidget, Ui_CompassDockBase):
     '''
     Displays a compass with two independant needles with selectabel source
     '''

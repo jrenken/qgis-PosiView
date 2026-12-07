@@ -12,13 +12,14 @@ from qgis.PyQt.QtCore import pyqtSlot, QSettings
 from qgis.core import QgsPointXY, QgsDistanceArea, QgsProject, QgsCoordinateReferenceSystem
 from qgis.core import QgsCoordinateFormatter as cf, QgsMapLayer, QgsWkbTypes
 from qgis.PyQt.QtWidgets import QDockWidget
-from .compass import CompassWidget
+from PosiView.gui.compass import CompassWidget
+from PosiView.gui.ui_guidance_dock_base import Ui_GuidanceDockBase
 
-FORM_CLASS, _ = uic.loadUiType(os.path.join(
-    os.path.split(os.path.dirname(__file__))[0], 'ui', 'guidance_dock_base.ui'))
+# FORM_CLASS, _ = uic.loadUiType(os.path.join(
+#     os.path.split(os.path.dirname(__file__))[0], 'ui', 'guidance_dock_base.ui'))
 
 
-class GuidanceDock(QDockWidget, FORM_CLASS):
+class GuidanceDock(QDockWidget, Ui_GuidanceDockBase):
     '''
     classdocs
     '''
