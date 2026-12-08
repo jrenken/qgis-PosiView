@@ -11,8 +11,8 @@
 [general]
 name=PosiView
 about=Track multiple objects and vehicles and display them as shapes and points on the canvas
-description=PosiView tracks multiple mobile objects and vehicles and displays their position on the canvas
-qgisMinimumVersion=3.16
+description=PosiView tracks multiple moving objects and vehicles and displays their positions on the canvas
+qgisMinimumVersion=3.34
 qgisMaximumVersion=4.99
 author=Jens Renken (Marum, University of Bremen)
 email=renken@marum.de
