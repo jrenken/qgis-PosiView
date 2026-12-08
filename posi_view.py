@@ -23,7 +23,7 @@
 
 import os.path
 from qgis.PyQt.QtCore import QSettings, QTranslator, qVersion, QCoreApplication, Qt, QSize
-from qgis.PyQt.QtWidgets import QAction
+from qgis.PyQt.QtWidgets import QAction, QWidget
 from qgis.PyQt.QtGui import QIcon, QColor
 from qgis.core import Qgis
 # Initialize Qt resources from file resources.py
@@ -340,6 +340,7 @@ class PosiView():
                 self.tracking.addWidget(self.positionDisplay)
             else:
                 self.iface.statusBarIface().addPermanentWidget(self.positionDisplay, 2)
+            self.cleanStatusBar(self.project.cleanStatusBar)
             self.positionDisplay.show()
         else:
             self.actions['trackingAction'].setChecked(False)
@@ -362,6 +363,7 @@ class PosiView():
             self.project.unload()
             self.positionDisplay.hide()
             self.iface.statusBarIface().removeWidget(self.positionDisplay)
+            self.cleanStatusBar(False)
             self.tracking.removeWidget(self.positionDisplay)
 
 #     @pyqtSlot(bool)
@@ -475,6 +477,12 @@ class PosiView():
         '''
         if checked:
             self.iface.mapCanvas().setMapTool(self.mapTool)
+
+    def cleanStatusBar(self, cleanup: bool):
+        for wname in ('mMagnifierWidget', 'mRotationLabel', 'mRotationEdit'):
+            w = self.iface.statusBarIface().findChild(QWidget, wname)
+            if w:
+                w.setVisible(not cleanup)
 
     def following(self, _):
         self.followingDlg.show()

@@ -354,6 +354,16 @@
                     </property>
                    </widget>
                   </item>
+                  <item row="2" column="0" colspan="2">
+                   <widget class="QCheckBox" name="checkBoxNarrowScreen">
+                    <property name="toolTip">
+                     <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When enabled, the position display is shown in the tracking window and not in the status bar.&lt;/p&gt;&lt;p&gt;This allows a lower window width on narrow displays.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+                    </property>
+                    <property name="text">
+                     <string>Show position display in tracking window, not in the statusbar</string>
+                    </property>
+                   </widget>
+                  </item>
                   <item row="0" column="1">
                    <widget class="QSpinBox" name="spinBoxNotifyDuration">
                     <property name="suffix">
@@ -367,31 +377,7 @@
                     </property>
                    </widget>
                   </item>
-                  <item row="1" column="0">
-                   <widget class="QCheckBox" name="checkBoxUtcClock">
-                    <property name="text">
-                     <string>Show UTC clock in guidance window</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="2" column="0" colspan="2">
-                   <widget class="QCheckBox" name="checkBoxNarrowScreen">
-                    <property name="toolTip">
-                     <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;When enabled, the position display is shown in the tracking window and not in the status bar.&lt;/p&gt;&lt;p&gt;This allows a lower window width on narrow displays.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-                    </property>
-                    <property name="text">
-                     <string>Show position display in tracking window, not in the statusbar</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="3" column="0">
-                   <widget class="QCheckBox" name="checkBoxFollowing">
-                    <property name="text">
-                     <string>Enable Following Tool (Lasso)</string>
-                    </property>
-                   </widget>
-                  </item>
-                  <item row="3" column="1">
+                  <item row="4" column="1">
                    <layout class="QHBoxLayout" name="horizontalLayout_7">
                     <item>
                      <widget class="QgsColorButton" name="colorButtonLasso">
@@ -418,14 +404,28 @@
                     </item>
                    </layout>
                   </item>
-                  <item row="4" column="0">
+                  <item row="1" column="0">
+                   <widget class="QCheckBox" name="checkBoxUtcClock">
+                    <property name="text">
+                     <string>Show UTC clock in guidance window</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="5" column="0">
                    <widget class="QLabel" name="label_23">
                     <property name="text">
                      <string>Default position format:</string>
                     </property>
                    </widget>
                   </item>
-                  <item row="4" column="1">
+                  <item row="4" column="0">
+                   <widget class="QCheckBox" name="checkBoxFollowing">
+                    <property name="text">
+                     <string>Enable Following Tool (Lasso)</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="5" column="1">
                    <layout class="QHBoxLayout" name="horizontalLayout_8">
                     <item>
                      <widget class="QComboBox" name="comboBoxDefaultPositionFormat">
@@ -460,6 +460,13 @@
                      </widget>
                     </item>
                    </layout>
+                  </item>
+                  <item row="3" column="0">
+                   <widget class="QCheckBox" name="checkBoxCleanStatusBar">
+                    <property name="text">
+                     <string>Hide magnifier and rotation widgets in the statusbar</string>
+                    </property>
+                   </widget>
                   </item>
                  </layout>
                 </widget>
@@ -510,8 +517,8 @@
                <rect>
                 <x>0</x>
                 <y>0</y>
-                <width>811</width>
-                <height>848</height>
+                <width>618</width>
+                <height>399</height>
                </rect>
               </property>
               <layout class="QVBoxLayout" name="verticalLayout_8">
