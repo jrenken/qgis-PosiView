@@ -210,8 +210,7 @@ class MobileItem(QObject):
                 m.newHeading(data['course'])
             self.heading = data['course']
         if 'text' in data:
-            for m in self.markers.values():
-                m.newHeading(data['text'])
+            self.markers['main'].setText(data['text'])
 
     def hasUtmCoords(self, flags, data):
         if '+utm' in flags:
