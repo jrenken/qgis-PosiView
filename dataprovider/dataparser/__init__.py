@@ -19,7 +19,17 @@
 #
 ###############################################################################
 
-PARSERS = ('IX_USBL', 'PISE', 'MINIPOS', 'GPS', 'RANGER2', 'CP16', 'COMPASS', 'AIS', 'MARUM', 'TARGET_POS', 'MOOS_NODEREPORT')
+import sys
+
+PARSERS = ('IX_USBL', 'PISE', 'MINIPOS', 'GPS', 'RANGER2', 'CP16',
+           'COMPASS', 'AIS', 'MARUM', 'TARGET_POS', 'MOOS_NODEREPORT')
+
+try:
+    import posiview_parsers
+
+    PARSERS += tuple(posiview_parsers.PARSERS.keys())
+except (ModuleNotFoundError, ImportError, AttributeError):
+    pass
 
 
 def createParser(parserType=''):
@@ -56,6 +66,17 @@ def createParser(parserType=''):
     if parserType.upper() == 'MOOS_NODEREPORT':
         from .parser_moos_nodereport import MoosNodeReportParser
         return MoosNodeReportParser()
+
+    if 'posiview_parsers' in sys.modules:
+        from importlib import import_module
+        try:
+            for parser in posiview_parsers.PARSERS.items():
+                if parserType.upper() == parser[0]:
+                    mod, _, clss = parser[1].partition(':')
+                    prs = getattr(import_module('posiview_parsers.' + mod), clss)
+                    return prs()
+        except (ModuleNotFoundError, ImportError, AttributeError):
+            pass
 
     from .parser import Parser
     return Parser()
