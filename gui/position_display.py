@@ -50,9 +50,9 @@ class PositionDisplay(QWidget):
         fnt.setBold(True)
         self.label.setFont(fnt)
         fm = QFontMetrics(self.label.font())
-        self.miniumWidths = [fm.boundingRect("-00,000000° -000,000000°").width(),
-                             fm.boundingRect("00°00,0000′S  000°00,0000′W").width(),
-                             fm.boundingRect("00°00′00,00″N 000°00′00,00″W").width()]
+        self.miniumWidths = [fm.horizontalAdvance("-00,000000G -000,000000G"),
+                             fm.horizontalAdvance("00G00,0000MS  000G00,0000MW"),
+                             fm.horizontalAdvance("00G00M00,00SN 000G00M00,00SW")]
         self.label.setMinimumWidth(self.miniumWidths[self.format % 3])
         layout.addWidget(self.label)
         self.setLayout(layout)
