@@ -25,9 +25,9 @@ PARSERS = ('IX_USBL', 'PISE', 'MINIPOS', 'GPS', 'RANGER2', 'CP16',
            'COMPASS', 'AIS', 'MARUM', 'TARGET_POS', 'MOOS_NODEREPORT')
 
 try:
-    import posiview_parsers
+    from posiview_parsers import PARSERS as EXTRA_PARSERS
 
-    PARSERS += tuple(posiview_parsers.PARSERS.keys())
+    PARSERS += tuple(EXTRA_PARSERS.keys())
 except (ModuleNotFoundError, ImportError, AttributeError):
     pass
 
@@ -70,7 +70,7 @@ def createParser(parserType=''):
     if 'posiview_parsers' in sys.modules:
         from importlib import import_module
         try:
-            for parser in posiview_parsers.PARSERS.items():
+            for parser in EXTRA_PARSERS.items():
                 if parserType.upper() == parser[0]:
                     mod, _, clss = parser[1].partition(':')
                     prs = getattr(import_module('posiview_parsers.' + mod), clss)

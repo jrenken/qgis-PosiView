@@ -37,3 +37,11 @@ Example:
 ```python
 PARSERS = {'FOO': 'parser_foo:FooParser'}
 ```
+
+## Installation
+
+Copy the `posiview_parser` package to a location that is on the Python path recognized by QGIS. You can view suitable paths in the QGIS Python console using the `sys.modules` command.
+
+or
+
+Install with pip: `pip install . [--break-system-packages]`
