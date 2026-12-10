@@ -12,8 +12,8 @@ setup(
     },
     install_requires=['setuptools'],
     zip_safe=True,
-    maintainer='Jens Renken',
-    maintainer_email='jrenken@marum.de',
+    maintainer='Erika Mustermann',
+    maintainer_email='emusterman@___.de',
     description='custom dataparsers for the QGIS plugin PosiView',
     license='MIT',
     extras_require={
