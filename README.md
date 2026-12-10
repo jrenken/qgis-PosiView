@@ -18,9 +18,11 @@ for underwater equipment.
 * Clone the repository
 * Execute "make deploy"
 
+To do this, the PyQt6 development tools must be installed. 
+
 #### via repo server
 
-* Go to plugin manager and install PosiView
+* Go to plugin manager and install **PosiView**
 
 ## Quickstart
 

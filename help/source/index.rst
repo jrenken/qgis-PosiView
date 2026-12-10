@@ -174,6 +174,13 @@ This tool "throws" a lasso from one vehicle to another or to any selected point.
 
   .. image:: _static/lasso.png
   
+Shrinking the status bar
+========================
+If PosiView is used on a narrow screen, it may be a good idea to reduce the number of widgets in the status bar.
+Therefore, the rotation widget and the magnifier widget can be hidden.
+
+* On the General tab, activate "Hide magnifier and rotation widgets in the status bar"
+
 
 .. Indices and tables
 

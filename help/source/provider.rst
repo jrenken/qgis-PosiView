@@ -47,6 +47,15 @@ Configuring a provider in depth
   #. Click  ``Apply Properties``
   #. Next, proceed with configuring vehicles/objects in detail:  :doc:`vehicle`
   
+**Custom parsers**
+
+  Starting with Posiview 2.1, it is possible to load an external Python package
+  containing user-defined parsers. This allows for the integration of protocols that,
+  for example, cannot be included in the published plugin due to licensing restrictions.
+  It is therefore easy to implement your own protocols without modifying the plugin itself.
+  A good place to start is this template_ package.
+
+  .. _template: https://github.com/jrenken/qgis-PosiView/tree/master/posiview_parsers_template
 
 .. Indices and tables
 
